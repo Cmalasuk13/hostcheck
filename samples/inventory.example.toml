@@ -1,0 +1,39 @@
+# Copy to inventory.toml, edit, then:  hostcheck run inventory.toml
+# Check it without running anything:   hostcheck validate inventory.toml
+
+[settings]
+timeout = 5            # seconds before a network check gives up
+warn_ms = 1000         # slower than this is a WARN
+tls_warn_days = 21     # certificate expiring within this many days is a WARN
+tls_crit_days = 7      # ...and within this many days is CRIT
+disk_warn_percent = 80
+disk_crit_percent = 90
+workers = 16           # how many checks run at once
+
+[[check]]
+name = "Company website"
+type = "http"
+url = "https://example.com"
+expect_status = 200
+
+[[check]]
+name = "Website certificate"
+type = "tls_cert"
+host = "example.com"        # port defaults to 443
+
+[[check]]
+name = "Website DNS"
+type = "dns"
+host = "example.com"
+
+[[check]]
+name = "SSH on the jump host"
+type = "tcp"
+host = "jump.example.com"
+port = 22
+
+[[check]]
+name = "Root filesystem"
+type = "disk"
+path = "/"                  # use "C:\\" on Windows
+warn_percent = 75           # per-check override
